@@ -5,6 +5,7 @@ const helmet = require('helmet');
 const cookieParser = require('cookie-parser');
 const authRoutes = require('./routes/authRoutes');
 const eventoRoutes = require('./routes/eventoRoutes');
+const inscricaoRoutes = require('./routes/inscricaoRoutes');
 const { notFound, errorHandler } = require('./middlewares/errorHandler');
 
 if (!process.env.SESSION_SECRET || process.env.SESSION_SECRET.length < 24) {
@@ -47,6 +48,7 @@ app.use((req, res, next) => {
 app.get('/', (req, res) => res.redirect('/eventos'));
 app.use(authRoutes);
 app.use(eventoRoutes);
+app.use(inscricaoRoutes);
 app.use(notFound);
 app.use(errorHandler);
 
