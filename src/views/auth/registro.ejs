@@ -1,0 +1,23 @@
+<%- include('../partials/header') %>
+<section class="auth-card">
+  <h1>Criar conta</h1>
+  <p>Escolha se voce deseja organizar eventos ou participar deles.</p>
+  <% if (errors.length) { %><div class="alert alert-error"><ul><% errors.forEach((error) => { %><li><%= error %></li><% }) %></ul></div><% } %>
+  <form action="/registro" method="post" class="form-stack" novalidate>
+    <label for="nome">Nome</label>
+    <input id="nome" name="nome" type="text" value="<%= form.nome || '' %>" autocomplete="name" required minlength="3" maxlength="120">
+    <label for="email">E-mail</label>
+    <input id="email" name="email" type="email" value="<%= form.email || '' %>" autocomplete="email" required>
+    <label for="senha">Senha</label>
+    <input id="senha" name="senha" type="password" autocomplete="new-password" required minlength="8" maxlength="72">
+    <small>Use entre 8 e 72 caracteres.</small>
+    <label for="tipo">Quero usar o EventHub como</label>
+    <select id="tipo" name="tipo" required>
+      <option value="participante" <%= form.tipo === 'participante' ? 'selected' : '' %>>Participante</option>
+      <option value="organizador" <%= form.tipo === 'organizador' ? 'selected' : '' %>>Organizador</option>
+    </select>
+    <button class="button" type="submit">Criar minha conta</button>
+  </form>
+  <p class="muted">Ja possui conta? <a href="/login">Entre</a>.</p>
+</section>
+<%- include('../partials/footer') %>
