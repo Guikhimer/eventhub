@@ -1,0 +1,26 @@
+<%- include('../partials/header') %>
+<section class="page-heading">
+  <div>
+    <h1><%= dashboard ? 'Meu painel' : 'Proximos eventos' %></h1>
+    <p><%= dashboard ? 'Gerencie os eventos que voce criou.' : 'Encontre experiencias para participar.' %></p>
+  </div>
+  <% if (currentUser?.tipo === 'organizador') { %><a class="button" href="/eventos/novo">Criar evento</a><% } %>
+</section>
+<% if (!eventos.length) { %>
+  <div class="empty"><h2>Nenhum evento por aqui.</h2><p><%= dashboard ? 'Comece criando seu primeiro evento.' : 'Volte em breve para conferir as novidades.' %></p></div>
+<% } else { %>
+  <div class="card-grid">
+  <% eventos.forEach((evento) => { %>
+    <article class="event-card">
+      <p class="eyebrow"><%= formatDate(evento.data_evento) %></p>
+      <h2><a href="/eventos/<%= evento.id %>"><%= evento.titulo %></a></h2>
+      <p class="clamp"><%= evento.descricao %></p>
+      <p class="meta"><strong>Local:</strong> <%= evento.local %></p>
+      <p class="meta"><strong>Vagas:</strong> <%= evento.inscricoes_confirmadas %> / <%= evento.vagas_totais %></p>
+      <% if (!dashboard) { %><p class="muted">Por <%= evento.organizador_nome %></p><% } %>
+      <a class="text-link" href="/eventos/<%= evento.id %>">Ver detalhes &rarr;</a>
+    </article>
+  <% }) %>
+  </div>
+<% } %>
+<%- include('../partials/footer') %>
