@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EventHub - gerenciamento de eventos e inscricoes">
+  <title><%= title %> | EventHub</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="/eventos">EventHub</a>
+      <nav aria-label="Navegacao principal">
+        <a href="/eventos">Eventos</a>
+        <% if (currentUser?.tipo === 'organizador') { %>
+          <a href="/painel">Meu painel</a>
+          <a class="button button-small" href="/eventos/novo">Novo evento</a>
+        <% } %>
+        <% if (currentUser?.tipo === 'participante') { %>
+          <a href="/minhas-inscricoes">Minhas inscricoes</a>
+        <% } %>
+        <% if (!currentUser) { %>
+          <a href="/login">Entrar</a>
+          <a class="button button-small" href="/registro">Criar conta</a>
+        <% } else { %>
+          <span class="welcome">Ola, <%= currentUser.nome %></span>
+          <form class="inline-form" action="/logout" method="post"><button class="link-button" type="submit">Sair</button></form>
+        <% } %>
+      </nav>
+    </div>
+  </header>
+  <main class="container content">
+    <% if (flash) { %><div class="alert alert-<%= flash.type %>" role="alert"><%= flash.text %></div><% } %>

@@ -1,0 +1,16 @@
+<%- include('../partials/header') %>
+<section class="form-page">
+  <h1><%= editing ? 'Editar evento' : 'Criar evento' %></h1>
+  <% if (errors.length) { %><div class="alert alert-error"><ul><% errors.forEach((error) => { %><li><%= error %></li><% }) %></ul></div><% } %>
+  <form action="<%= action %>" method="post" class="form-stack" novalidate>
+    <label for="titulo">Titulo</label><input id="titulo" name="titulo" type="text" value="<%= evento.titulo %>" required minlength="3" maxlength="180">
+    <label for="descricao">Descricao</label><textarea id="descricao" name="descricao" rows="7" required minlength="10" maxlength="5000"><%= evento.descricao %></textarea>
+    <div class="form-row">
+      <div><label for="data_evento">Data e horario</label><input id="data_evento" name="data_evento" type="datetime-local" value="<%= evento.data_evento ? toInputDate(evento.data_evento) : '' %>" required></div>
+      <div><label for="vagas_totais">Vagas totais</label><input id="vagas_totais" name="vagas_totais" type="number" value="<%= evento.vagas_totais %>" min="1" max="100000" required></div>
+    </div>
+    <label for="local">Local</label><input id="local" name="local" type="text" value="<%= evento.local %>" required minlength="3" maxlength="180">
+    <div class="actions"><button class="button" type="submit"><%= editing ? 'Salvar alteracoes' : 'Publicar evento' %></button><a class="button button-secondary" href="<%= editing ? '/eventos/' + evento.id : '/painel' %>">Cancelar</a></div>
+  </form>
+</section>
+<%- include('../partials/footer') %>
