@@ -1,0 +1,15 @@
+<%- include('../partials/header') %>
+<section class="auth-card">
+  <h1>Entrar</h1>
+  <p>Acesse sua conta para gerenciar eventos ou inscricoes.</p>
+  <% if (errors.length) { %><div class="alert alert-error"><ul><% errors.forEach((error) => { %><li><%= error %></li><% }) %></ul></div><% } %>
+  <form action="/login" method="post" class="form-stack" novalidate>
+    <label for="email">E-mail</label>
+    <input id="email" name="email" type="email" value="<%= form.email || '' %>" autocomplete="email" required>
+    <label for="senha">Senha</label>
+    <input id="senha" name="senha" type="password" autocomplete="current-password" required>
+    <button class="button" type="submit">Entrar</button>
+  </form>
+  <p class="muted">Ainda nao possui conta? <a href="/registro">Cadastre-se</a>.</p>
+</section>
+<%- include('../partials/footer') %>
