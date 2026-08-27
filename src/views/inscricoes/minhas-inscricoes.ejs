@@ -1,0 +1,16 @@
+<%- include('../partials/header') %>
+<section class="page-heading"><div><h1>Minhas inscricoes</h1><p>Acompanhe e cancele suas participacoes.</p></div><a class="button" href="/eventos">Explorar eventos</a></section>
+<% if (!inscricoes.length) { %>
+  <div class="empty"><h2>Voce ainda nao se inscreveu.</h2><p>Explore os eventos para encontrar algo que combine com voce.</p></div>
+<% } else { %>
+  <div class="list-stack">
+  <% inscricoes.forEach((inscricao) => { %>
+    <article class="registration-card">
+      <div><p class="eyebrow"><%= formatDate(inscricao.data_evento) %></p><h2><a href="/eventos/<%= inscricao.evento_id %>"><%= inscricao.titulo %></a></h2><p><%= inscricao.local %> · por <%= inscricao.organizador_nome %></p></div>
+      <div class="registration-actions"><span class="tag <%= inscricao.status === 'confirmada' ? 'tag-confirmed' : '' %>"><%= inscricao.status %></span>
+      <% if (inscricao.status === 'confirmada') { %><form action="/inscricoes/<%= inscricao.id %>/cancelar" method="post"><button class="button button-danger" type="submit">Cancelar</button></form><% } %></div>
+    </article>
+  <% }) %>
+  </div>
+<% } %>
+<%- include('../partials/footer') %>
