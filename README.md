@@ -2,8 +2,6 @@
 
 Aplicacao web monolitica para criacao de eventos e inscricoes, renderizada no servidor. Organizadores criam e administram seus eventos; participantes encontram eventos, confirmam inscricoes e as cancelam quando necessario.
 
-> Status de publicacao: o codigo esta preparado para Railway, mas uma URL publica depende de uma conta Railway e de um banco gerenciado configurados pelo proprietario do projeto. Preencha a URL gerada pelo Railway aqui apos o deploy: `https://SEU-PROJETO.up.railway.app`.
-
 ## Arquitetura e tecnologias
 
 O projeto aplica MVC: **routes** direcionam a requisicao, **controllers** tratam o fluxo, **models** executam consultas parametrizadas e as **views EJS** renderizam HTML no servidor. A base escolhida foi **MySQL 8**, pois ja esta disponivel no ambiente local e e compativel com Aiven e Railway.
@@ -90,14 +88,3 @@ As credenciais de demonstracao sao criadas localmente pelo proprio fluxo de cada
 - A criacao da inscricao usa transacao e bloqueio `FOR UPDATE`, impedindo exceder vagas sob concorrencia e bloqueando duplicidades junto da constraint unica.
 - O handler central evita expor stack trace quando `NODE_ENV=production`.
 
-## Deploy: Railway + Aiven (MySQL com TLS)
-
-1. No [Aiven](https://aiven.io), crie um servico MySQL e copie host, porta, usuario, senha e os certificados TLS. Alternativamente, crie um MySQL no Railway.
-2. Execute `database/schema.sql` no banco remoto. Pelo console SQL do provedor, cole o conteudo do arquivo; ou use `mysql -h <host> -u <usuario> -p < database/schema.sql` no seu terminal.
-3. Envie este repositorio para GitHub. No [Railway](https://railway.app), escolha **New Project → Deploy from GitHub repo** e selecione-o.
-4. Em **Variables** no servico Railway, configure: `NODE_ENV=production`, `PORT` (Railway tambem a injeta automaticamente), `DATABASE_URL` (a do MySQL), `DB_SSL=true`, `DB_SSL_REJECT_UNAUTHORIZED=true` e um `SESSION_SECRET` aleatorio longo. Se optar pelos campos separados, preencha todos os `DB_*` em vez de `DATABASE_URL`.
-5. O Railway executa automaticamente `npm start`, que chama `node server.js` e le `process.env.PORT`. Aguarde o deploy terminar sem erros.
-6. Em **Settings → Networking**, gere um dominio publico. Abra `https://<dominio>.up.railway.app/eventos`, crie uma conta e valide cadastro, login, criacao e inscricao persistindo no banco remoto.
-7. Copie a URL publicada para o topo deste README.
-
-Para uma aplicacao com multiplas instancias em producao, substitua o `MemoryStore` padrao do `express-session` por um store persistente compartilhado (por exemplo, `express-mysql-session`), antes de escalar horizontalmente.
