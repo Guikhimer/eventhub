@@ -1,0 +1,25 @@
+<%- include('../partials/header') %>
+<article class="detail-card">
+  <p class="eyebrow"><%= formatDate(evento.data_evento) %></p>
+  <h1><%= evento.titulo %></h1>
+  <p class="lead"><%= evento.descricao %></p>
+  <dl class="details-list">
+    <div><dt>Local</dt><dd><%= evento.local %></dd></div>
+    <div><dt>Organizado por</dt><dd><%= evento.organizador_nome %></dd></div>
+    <div><dt>Vagas</dt><dd><%= evento.inscricoes_confirmadas %> confirmadas de <%= evento.vagas_totais %></dd></div>
+  </dl>
+  <div class="actions">
+    <% if (currentUser?.tipo === 'participante') { %>
+      <% if (evento.inscricoes_confirmadas < evento.vagas_totais) { %>
+        <form action="/inscricoes" method="post"><input type="hidden" name="evento_id" value="<%= evento.id %>"><button class="button" type="submit">Inscrever-me</button></form>
+      <% } else { %><span class="tag tag-full">Vagas esgotadas</span><% } %>
+    <% } else if (!currentUser) { %>
+      <a class="button" href="/login">Entre para se inscrever</a>
+    <% } %>
+    <% if (currentUser?.tipo === 'organizador' && Number(currentUser.id) === Number(evento.organizador_id)) { %>
+      <a class="button button-secondary" href="/eventos/<%= evento.id %>/editar">Editar</a>
+      <form action="/eventos/<%= evento.id %>/excluir" method="post"><button class="button button-danger" type="submit">Excluir</button></form>
+    <% } %>
+  </div>
+</article>
+<%- include('../partials/footer') %>
