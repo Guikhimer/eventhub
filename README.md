@@ -1,6 +1,6 @@
 # EventHub
 
-Aplicacao web monolitica para criacao de eventos e inscricoes, renderizada no servidor. Organizadores criam e administram seus eventos; participantes encontram eventos, confirmam inscricoes e as cancelam quando necessario.
+Aplicação web para criação de eventos e gestão de inscrições. Organizadores administram seus eventos e participantes podem consultar eventos, confirmar inscrições e cancelá-las.
 
 ## Arquitetura e tecnologias
 
